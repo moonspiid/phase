@@ -1,2 +1,4 @@
 *.zip
 dist/
+shots/
+_test.html

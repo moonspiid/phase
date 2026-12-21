@@ -1,57 +1,117 @@
+![PHASE cover: the word PHASE in white above a dark violet sky, a golden moon over the hills, a small glowing creature on the left and a neon building on the right](store/cover-630x500.png)
+
+
 # PHASE
 
-**One tap. Two worlds.**
+**A free browser game about one tap and two worlds.** Every building exists in only
+one of two layers, LIGHT or DARK. You are always in one of them: buildings in the other
+layer pass straight through you, buildings in yours kill you. One tap swaps your layer.
+Mistime it and the run is over.
 
-A minimalist one-button endless runner. Every obstacle exists in only one of two layers — **LIGHT** or **DARK**. One tap swaps your layer. Mistime it and you are gone.
+**[Play PHASE in your browser](https://moonspiid.github.io/phase/)** —
+no download, no install, works on desktop and on a phone.
 
-[Play in the browser](https://moonspiid.github.io/phase/)
+## What's new in v1.0
 
-![PHASE](shots/itch-cover.png)
+- **First release** — the full game in three files: title screen, endless run, pause,
+  sound toggle and game over screen.
+- **Two layers** — LIGHT and DARK. A building only exists in one of them, so the only
+  way past it is to stand in the other one when it arrives.
+- **One input** — tap, click or `Space` swaps your layer. That is the whole game.
+- **Perfect phase** — swap at the last moment and a PERFECT PHASE bar fills; chaining
+  them multiplies the points.
+- **Distance and best** — every metre counts, and your best run stays on the device.
+- **Challenge** — the game over screen copies a short message with your score, ready to
+  paste to a friend.
+- **Orientation** — one button switches the game to landscape and fullscreen, with the
+  HUD kept in the bottom band.
+- **Audio** — music and effects have separate volumes, and the Mute button silences both.
 
-## How to play
+![A run in the LIGHT layer: a cyan building ahead, the moon behind the hills, the distance in the top-left](store/screenshot-1.png)
 
-The world is split in two. LIGHT buildings exist only in the LIGHT layer, DARK buildings only in the DARK layer. Your character sits in one layer at a time: the other layer's buildings pass straight through it, your own layer's buildings kill it.
+![The same run after a tap, now in the DARK layer: the creature glows violet and a magenta building approaches](store/screenshot-2.png)
 
-Tap at the right moment, right before a building reaches you, and you slip into the other layer. Tap too early and a building in the layer you jumped into takes you out.
+![The title screen: PHASE, the small glowing creature and TAP TO PLAY](store/screenshot-3.png)
 
-- **Tap / click / Space** — swap layer
-- **P** or the pause button — pause
-- **M** or the speaker button — mute
-- **←** — back to the title screen
 
-## Features
+## What it is
 
-- One input, two worlds — readable in one second
-- Glowing neon skyline, drifting moon, parallax stars
-- Combo system: perfect phases build a multiplier
-- Best distance saved locally, shareable challenge text
-- Portrait and landscape layouts, touch and keyboard
-- No engine, no libraries, no build step, no network calls after load
+A one-button endless runner you understand in one second and lose in ten. The sky is
+quiet, the moon does not move, and the only thing that changes is which of the two
+worlds you are standing in. Every run is a rhythm: tap, tap, tap, and then one tap too
+many.
 
-## Files
+## How a run works
 
-```
-index.html    markup and UI
-style.css     layout, HUD, screens
-game.js       everything else: loop, physics, floor generation, audio, saves
-shots/        cover art and screenshots (press kit)
-```
+- **Run** — the world scrolls past and the distance climbs; the speed rises slowly.
+- **Two worlds** — LIGHT buildings (cyan) exist only in the LIGHT layer, DARK buildings
+  (magenta) only in the DARK layer. You see both, you can only crash into yours.
+- **Swap** — tap, click or press `Space` to move to the other layer. The creature
+  changes colour: cyan in LIGHT, violet in DARK.
+- **Perfect phase** — swap right before a building reaches you and the PERFECT PHASE
+  bar fills; keep the chain going and the multiplier climbs past +40.
+- **Crash** — touching a building in your own layer ends the run. The score screen
+  shows the distance, your best, and a NEW BEST! line when you beat it.
+- **Challenge** — COPY CHALLENGE puts your score on the clipboard as a short message.
 
-Open `index.html` in a browser. That is the whole build process.
+## Controls
 
-## Press kit
-
-| File | Size | Use |
+| Action | Keyboard | Touch |
 | --- | --- | --- |
-| `shots/itch-cover.png` | 630 × 500 | itch.io cover |
-| `shots/itch-shot-1.png` | 1280 × 720 | itch.io screenshot, LIGHT world |
-| `shots/itch-shot-2.png` | 1280 × 720 | itch.io screenshot, DARK world |
-| `shots/itch-shot-3.png` | 1280 × 720 | itch.io screenshot, title screen |
-| `shots/cover.png` | 1080 × 1920 | vertical poster |
-| `shots/screen-1.png` … `screen-3.png` | 1080 × 1920 | raw vertical screenshots |
+| Swap layer | `Space` | tap anywhere, or the TAP button |
+| Pause / resume | `P` or `Esc` | Pause button |
+| Mute | `M` | Speaker button |
+| Back to the title | — | Arrow button |
+| Landscape + fullscreen | — | Rotate button |
+
+The TAP button sits in the middle of the bottom band. The four small buttons are on the
+right — rotate, pause, speaker, back — with the LIGHT / DARK indicator on the left.
+
+## Install it as an app
+
+The game is a web page, so there is nothing to download. Chrome can still install it:
+open the link, then use the install icon in the address bar (or **Menu → Cast, save and
+share → Install page as app**, or **Add to Home screen** on Android and iOS). It then
+opens in its own window.
+
+## Running it locally
+
+No build step, no dependencies. Open `index.html` in a browser, or serve the folder
+over HTTP:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open http://127.0.0.1:8080/.
+
+## Sound
+
+Everything is synthesised live with the Web Audio API: a low pad under the sky, a short
+blip on every swap, a brighter chime on a perfect phase and a falling tone on the crash.
+Music and effects have separate volumes; the Mute button silences both.
+
+## Under the hood
+
+Canvas and plain JavaScript, no engine and no external asset: the sky, the moon, the
+hills, the buildings, the creature and the particles are drawn in code, and every sound
+is synthesised. There is no network call at runtime.
+
+```
+index.html        markup, HUD and screens
+style.css         portrait and landscape layout, HUD, overlays
+game.js           game loop, two layers, floor generation, audio, saves
+manifest.json     installable app manifest
+favicon.ico       the icon
+icon-192.png      app icon (192x192)
+icon-512.png      app icon (512x512)
+store/            cover and screenshots used in this README
+```
+
+## Credits
+
+Game, code, art and sound by **moonspiid** — [@moonspiid on X](https://x.com/moonspiid).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
-
-Made by [moonspiid](https://x.com/moonspiid).
+MIT, see [LICENSE](LICENSE). © 2026 moonspiid.
