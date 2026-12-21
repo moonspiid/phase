@@ -37,15 +37,11 @@ Landscape captures, 1280x720:
 
 ![Landscape capture: the DARK layer at 143 m](store/screenshot-2.png)
 
-![Landscape capture: the title screen](store/screenshot-3.png)
-
 Portrait captures, 720x1280:
 
 ![Portrait capture: a LIGHT run at 98 m](store/screenshot-portrait-1.png)
 
-![Portrait capture: a DARK run at 115 m](store/screenshot-portrait-2.png)
-
-![Portrait capture: the title screen](store/screenshot-portrait-3.png)
+![Portrait capture: a DARK run at 113 m](store/screenshot-portrait-2.png)
 
 
 ## What it is
