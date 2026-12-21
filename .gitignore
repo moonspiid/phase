@@ -2,9 +2,3 @@
 dist/
 shots/
 _test.html
-pack/electron/node_modules/
-pack/electron/app/
-pack/android/assets/
-pack/android/build/
-pack/electron/build/icon.ico
-pack/electron/build/icon.png
