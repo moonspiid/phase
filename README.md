@@ -1,4 +1,4 @@
-![PHASE cover: a split between the two worlds, LIGHT on the left with a cyan building and a light-blue creature, DARK on the right with magenta towers and a violet creature, PHASE in white across the top](store/cover-630x500.png)
+![PHASE cover: two phone screens side by side, the LIGHT run in blue on the left and the DARK run in magenta on the right, with PHASE in white above them](store/cover-630x500.png)
 
 
 # PHASE
@@ -27,9 +27,9 @@ no download, no install, works on desktop and on a phone.
   HUD kept in the bottom band.
 - **Audio** — music and effects have separate volumes, and the Mute button silences both.
 
-![A run in the LIGHT layer: a cyan building ahead, the moon behind the hills, the distance in the top-left](store/screenshot-1.png)
+![A LIGHT run at 144 m: a cyan building ahead, the creature below, the moon behind the hills](store/screenshot-1.png)
 
-![The same run after a tap, now in the DARK layer: the creature glows violet and a magenta building approaches](store/screenshot-2.png)
+![After one tap, in DARK: a magenta building ahead and the creature glowing violet](store/screenshot-2.png)
 
 ![The title screen: PHASE, the small glowing creature and TAP TO PLAY](store/screenshot-3.png)
 
