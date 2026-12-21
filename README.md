@@ -31,9 +31,9 @@ no download, no install, works on desktop and on a phone.
 
 Landscape captures, 1280x720:
 
-![Landscape capture: a LIGHT run at 169 m](store/screenshot-1.png)
+![Landscape capture: a LIGHT run at 316 m with a PERFECT PHASE bonus](store/screenshot-1.png)
 
-![Landscape capture: the DARK layer at 115 m](store/screenshot-2.png)
+![Landscape capture: the DARK layer at 143 m](store/screenshot-2.png)
 
 ![Landscape capture: the title screen](store/screenshot-3.png)
 
