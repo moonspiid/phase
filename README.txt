@@ -7,6 +7,7 @@ The game works on desktop and mobile. PC/Linux/Android builds will come later.
 Contents:
 - index.html: the complete game (HTML/CSS/JS, no external dependencies)
 - favicon.svg: the icon
+- preview/: the cover and three screenshots of the game
 
 © @moonspiid — https://x.com/moonspiid
 
