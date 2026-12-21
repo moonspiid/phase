@@ -84,12 +84,6 @@ open the link, then use the install icon in the address bar (or **Menu → Cast,
 share → Install page as app**, or **Add to Home screen** on Android and iOS). It then
 opens in its own window.
 
-## Download the apps
-
-The desktop and Android builds are not published yet; the web version above is the
-only one for now. When they ship, they will land on the
-[releases page](https://github.com/moonspiid/phase/releases).
-
 ## Running it locally
 
 No build step, no dependencies. Open `index.html` in a browser, or serve the folder
