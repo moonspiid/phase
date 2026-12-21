@@ -2,12 +2,10 @@ PHASE — version 1.0
 Date: 2026-12-21
 
 To play: open index.html in a browser (Chrome, Firefox, Safari).
-The game works on desktop and mobile.
+The game works on desktop and mobile. PC/Linux/Android builds will come later.
 
 Contents:
-- index.html: the whole game (markup, layout and code in one file)
-- sw.js: offline cache (network first, falls back to the cache)
-- manifest.json: installable app manifest
+- index.html: the complete game (HTML/CSS/JS, no external dependencies)
 - favicon.svg: the icon
 
 © @moonspiid — https://x.com/moonspiid

@@ -74,6 +74,12 @@ open the link, then use the install icon in the address bar (or **Menu → Cast,
 share → Install page as app**, or **Add to Home screen** on Android and iOS). It then
 opens in its own window.
 
+## Download the apps
+
+The desktop and Android builds are not published yet; the web version above is the
+only one for now. When they ship, they will land on the
+[releases page](https://github.com/moonspiid/phase/releases).
+
 ## Running it locally
 
 No build step, no dependencies. Open `index.html` in a browser, or serve the folder
@@ -98,10 +104,10 @@ hills, the buildings, the creature and the particles are drawn in code, and ever
 is synthesised. There is no network call at runtime.
 
 ```
-index.html        the whole game: markup, CSS, HUD, screens and game loop
-sw.js             service worker, network first, offline fallback
+index.html        the complete game: HTML, CSS, canvas, game loop and audio
+favicon.svg       the creature icon
 manifest.json     installable app manifest
-favicon.svg       the icon
+sw.js             offline cache with versioned precache
 icon-192.png      app icon (192x192)
 icon-512.png      app icon (512x512)
 store/            cover and screenshots used in this README
