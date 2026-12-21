@@ -31,8 +31,6 @@ not in the release.
   HUD kept in the bottom band.
 - **Audio** — music and effects have separate volumes, and the Mute button silences both.
 
-![PHASE cover: the glowing creature above the PHASE title, shifting from cyan to magenta](store/cover-630x500.gif)
-
 Landscape captures, 1280x720:
 
 ![Landscape capture: a LIGHT run at 316 m with a PERFECT PHASE bonus](store/screenshot-1.png)
