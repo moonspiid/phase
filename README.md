@@ -1,4 +1,4 @@
-![PHASE cover: the small glowing creature above the PHASE title on a dark starry background](store/cover-630x500.png)
+![PHASE cover: the small glowing creature above the PHASE title on a dark starry background](store/cover-630x500.gif)
 
 
 # PHASE
