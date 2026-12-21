@@ -1,4 +1,4 @@
-![PHASE cover: the word PHASE in white above a dark violet sky, a golden moon over the hills, a small glowing creature on the left and a neon building on the right](store/cover-630x500.png)
+![PHASE cover: a split between the two worlds, LIGHT on the left with a cyan building and a light-blue creature, DARK on the right with magenta towers and a violet creature, PHASE in white across the top](store/cover-630x500.png)
 
 
 # PHASE
