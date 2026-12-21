@@ -27,11 +27,23 @@ no download, no install, works on desktop and on a phone.
   HUD kept in the bottom band.
 - **Audio** — music and effects have separate volumes, and the Mute button silences both.
 
-![Store screenshot: a LIGHT run at 144 m, captioned TAP TO SWAP WORLDS](store/screenshot-1.png)
+![PHASE cover: the glowing creature above the PHASE title, shifting from cyan to magenta](store/cover-630x500.gif)
 
-![Store screenshot: the DARK layer at 96 m, captioned PERFECT PHASE](store/screenshot-2.png)
+Landscape captures, 1280x720:
 
-![Store screenshot: the title screen, captioned ONE TAP, TWO WORLDS](store/screenshot-3.png)
+![Landscape capture: a LIGHT run at 169 m](store/screenshot-1.png)
+
+![Landscape capture: the DARK layer at 115 m](store/screenshot-2.png)
+
+![Landscape capture: the title screen](store/screenshot-3.png)
+
+Portrait captures, 720x1280:
+
+![Portrait capture: a LIGHT run at 98 m](store/screenshot-portrait-1.png)
+
+![Portrait capture: a DARK run at 115 m](store/screenshot-portrait-2.png)
+
+![Portrait capture: the title screen](store/screenshot-portrait-3.png)
 
 
 ## What it is
