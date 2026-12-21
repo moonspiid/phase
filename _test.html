@@ -1,0 +1,112 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>PHASE — sim</title>
+<style>
+  body { margin: 0; background: #000; }
+  #f { width: 810px; height: 1440px; border: 0; display: block; }
+  #log { position: fixed; top: 0; left: 0; color: #0f0; font: 14px monospace; white-space: pre;
+         background: #000; z-index: 9; padding: 10px; }
+  body.shot #log { display: none; }
+</style>
+</head>
+<body>
+<iframe id="f" src="index.html"></iframe>
+<script>
+if (location.search.includes('show')) document.getElementById('f').src = 'index.html?show=1';
+</script>
+<pre id="log">loading</pre>
+<script>
+const q = new URLSearchParams(location.search);
+const STEPS = +(q.get('steps') || 3600);
+const IDLE = q.has('idle');
+const RAND = q.has('rand');
+const SHOT = q.has('shot');
+if (SHOT) document.body.classList.add('shot');
+
+const f = document.getElementById('f');
+if (q.get('w')) f.style.width = q.get('w') + 'px';
+if (q.get('h')) f.style.height = q.get('h') + 'px';
+const log = document.getElementById('log');
+const errs = [];
+window.addEventListener('error', e => errs.push(e.message));
+
+f.onload = () => {
+  const w = f.contentWindow;
+  const P = w.__phase;
+  w.addEventListener('error', e => errs.push('frame: ' + e.message));
+
+  let deaths = 0, taps = 0, maxScore = 0, maxSpeed = 0, maxObs = 0, totalMs = 0, drawMs = 0;
+  const states = new Set();
+
+  try {
+    P.tap();
+    const t0 = performance.now();
+    for (let i = 0; i < STEPS; i++) {
+      const info = P.info();
+      states.add(info.state);
+      maxObs = Math.max(maxObs, info.obs.length);
+
+      if (!IDLE) {
+        if (info.state === 'dead') P.tap();
+        else if (info.state === 'play') {
+          let dcur = 1e9, doth = 1e9;
+          for (const o of info.obs) {
+            const d = o.x - info.px;
+            if (d < -o.w || d > 420) continue;
+            if (o.layer === info.layer) dcur = Math.min(dcur, d);
+            else doth = Math.min(doth, d);
+          }
+          if (RAND) { if (Math.random() < .04) { P.tap(); taps++; } }
+          else if (dcur < 150 && dcur > -40 && doth > 80) { P.tap(); taps++; }
+        }
+      }
+
+      const dt0 = performance.now();
+      P.step(1 / 60, i % 15 === 0);
+      if (i % 15 === 0) drawMs += performance.now() - dt0;
+      const s = P.info();
+      if (s.state === 'dead') deaths++;
+      maxScore = Math.max(maxScore, s.score);
+      maxSpeed = Math.max(maxSpeed, s.speed);
+
+      if (q.has('hero') && i > 400) {
+        let near = false;
+        for (const o of s.obs) {
+          const d = o.x - s.px;
+          if (o.layer === s.layer && d > 130 && d < 230) near = true;
+        }
+        if (near) break;
+      }
+    }
+    totalMs = performance.now() - t0;
+    if (q.has('dark') && P.info().layer === 0) P.tap();
+    if (q.has('light') && P.info().layer === 1) P.tap();
+  if (q.has('star')) { P.star(); P.step(.18); }
+  if (q.has('mn')) { P.mn(+q.get('mn') || 0, +(q.get('mw') || 180)); P.step(.02); }
+    if (q.has('pause')) P.pause(true);
+    if (SHOT) {
+      const st = w.document.getElementById('stage');
+      if (P.info().state === 'play') st.classList.remove('titlemode', 'overmode');
+      w.document.querySelectorAll('.hud,#side,#combo').forEach(e => e.style.transition = 'none');
+      st.style.transition = 'none';
+    }
+    P.step(0, true);
+  } catch (e) {
+    errs.push('sim: ' + e.message + ' @' + (e.stack || '').split('\n')[1]);
+    log.textContent = 'EXC ' + e.message + '\n' + (e.stack || '').split('\n').slice(0, 3).join('\n');
+  }
+
+  const overHidden = w.document.getElementById('over').classList.contains('hide');
+  log.textContent = 'steps=' + STEPS + '  overHidden=' + overHidden
+    + '\nstates=' + [...states].join('/')
+    + '\ntaps=' + taps + '  deaths(frames)=' + deaths
+    + '\nmaxScore=' + maxScore.toFixed(0) + '  maxSpeed=' + maxSpeed.toFixed(0)
+    + '\nmaxObs=' + maxObs
+    + '\nms/draw=' + (drawMs / Math.ceil(STEPS / 15)).toFixed(2) + '  ms/step=' + (totalMs / STEPS).toFixed(3)
+    + '\nerrs=' + (errs.join(' | ') || 'none');
+};
+</script>
+</body>
+</html>

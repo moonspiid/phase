@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- PHASE 1.0 — one tap, two worlds -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07050f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>PHASE — one tap, two worlds</title>
+<meta name="description" content="PHASE — a one-tap endless runner across two worlds. Tap to switch between LIGHT and DARK; buildings only exist in one of them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHASE — one tap, two worlds">
+<meta property="og:description" content="One tap. Two worlds. Buildings exist in only one of them.">
+<meta property="og:image" content="shots/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="shots/cover.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=1.1">
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="skycv"></canvas>
+    <canvas id="c"></canvas>
+
+    <div class="hud" id="score"><b>0</b><span>m</span><i>DISTANCE</i></div>
+    <div class="hud" id="best"><i>BEST</i><b>0 m</b></div>
+    <div class="hud" id="combo">
+      <div class="pill"><span class="t">PERFECT PHASE</span><span class="x">+40</span></div>
+      <div class="bar"><b></b></div>
+    </div>
+    <div class="hud" id="layers">
+      <div class="l on"><i></i>LIGHT</div>
+      <div class="d"><i></i>DARK</div>
+    </div>
+
+    <div class="hud" id="tapzone"><b class="tint"></b><b class="tint d"></b>
+      <div class="ring"></div>
+      <div class="lbl">TAP</div>
+    </div>
+
+    <div id="side">
+      <button id="rotbtn" title="rotate"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3.5V9h-5.5"/></svg></button>
+      <button id="pausebtn" title="pause">❚❚</button>
+      <button id="mute" title="sound"><svg class="s-on" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12.5 5v14L7.2 14.5H4z"/><path d="M16 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M18.6 6.4a8 8 0 0 1 0 11.2"/></svg><svg class="s-off" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L12.5 5v14L7.2 14.5H4z"/><path d="M16.5 9.5l5 5"/><path d="M21.5 9.5l-5 5"/></svg></button>
+      <button id="homebtn" title="home"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+    </div>
+
+    <div id="border"></div>
+    <div id="border2"></div>
+
+    <div class="screen" id="title">
+      <h1>PHASE</h1>
+      <div class="tag">ONE TAP · TWO WORLDS</div>
+      <canvas id="mascot" width="528" height="528"></canvas>
+      <div class="mid"><div class="go">TAP TO PLAY</div></div>
+      <div class="rec">BEST&nbsp; <b id="tBest">0 m</b></div>
+      <div class="chal hide" id="tChal">FRIEND&nbsp;: <span id="tChalVal">0</span> m — BEAT IT</div>
+      <div class="foot">SPACE / CLICK / TAP</div>
+      <a class="credit" href="https://x.com/moonspiid" target="_blank" rel="noopener">&copy; moonspiid</a>
+    </div>
+
+    <div class="screen hide" id="pause">
+      <div class="lbl">PAUSE</div>
+      <button class="btn primary" id="resume">RESUME</button>
+      <button class="btn" id="restart">RESTART</button>
+    </div>
+
+    <div class="screen hide" id="over">
+      <div class="lbl">GAME OVER</div>
+      <div class="sc" id="oScore">0<small>m</small></div>
+      <div class="rec" id="oRec">BEST 0 m</div>
+      <div class="go">TAP TO PLAY AGAIN</div>
+      <button class="btn" id="share">COPY CHALLENGE</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="game.js?v=1.1"></script>
+</body>
+</html>
