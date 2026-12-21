@@ -5,10 +5,10 @@ To play: open index.html in a browser (Chrome, Firefox, Safari).
 The game works on desktop and mobile.
 
 Contents:
-- index.html: markup, HUD and screens
-- style.css: portrait and landscape layout
-- game.js: the game (no external dependencies)
-- favicon.ico: the icon
+- index.html: the whole game (markup, layout and code in one file)
+- sw.js: offline cache (network first, falls back to the cache)
+- manifest.json: installable app manifest
+- favicon.svg: the icon
 
 © @moonspiid — https://x.com/moonspiid
 

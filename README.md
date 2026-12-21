@@ -98,11 +98,10 @@ hills, the buildings, the creature and the particles are drawn in code, and ever
 is synthesised. There is no network call at runtime.
 
 ```
-index.html        markup, HUD and screens
-style.css         portrait and landscape layout, HUD, overlays
-game.js           game loop, two layers, floor generation, audio, saves
+index.html        the whole game: markup, CSS, HUD, screens and game loop
+sw.js             service worker, network first, offline fallback
 manifest.json     installable app manifest
-favicon.ico       the icon
+favicon.svg       the icon
 icon-192.png      app icon (192x192)
 icon-512.png      app icon (512x512)
 store/            cover and screenshots used in this README
