@@ -1,4 +1,4 @@
-![PHASE cover: two phone screens side by side, the LIGHT run in blue on the left and the DARK run in magenta on the right, with PHASE in white above them](store/cover-630x500.png)
+![PHASE cover: the small glowing creature above the PHASE title on a dark starry background](store/cover-630x500.png)
 
 
 # PHASE
@@ -27,11 +27,11 @@ no download, no install, works on desktop and on a phone.
   HUD kept in the bottom band.
 - **Audio** — music and effects have separate volumes, and the Mute button silences both.
 
-![A LIGHT run at 144 m: a cyan building ahead, the creature below, the moon behind the hills](store/screenshot-1.png)
+![Store screenshot: a LIGHT run at 144 m, captioned TAP TO SWAP WORLDS](store/screenshot-1.png)
 
-![After one tap, in DARK: a magenta building ahead and the creature glowing violet](store/screenshot-2.png)
+![Store screenshot: the DARK layer at 96 m, captioned PERFECT PHASE](store/screenshot-2.png)
 
-![The title screen: PHASE, the small glowing creature and TAP TO PLAY](store/screenshot-3.png)
+![Store screenshot: the title screen, captioned ONE TAP, TWO WORLDS](store/screenshot-3.png)
 
 
 ## What it is
