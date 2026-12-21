@@ -11,6 +11,10 @@ Mistime it and the run is over.
 **[Play PHASE in your browser](https://moonspiid.github.io/phase/)** —
 no download, no install, works on desktop and on a phone.
 
+**[Download PHASE](https://github.com/moonspiid/phase/releases/tag/v1.0.0)** —
+Android APK, Windows x64 and Linux x64. The browser build is on itch.io and GitHub Pages,
+not in the release.
+
 ## What's new in v1.0
 
 - **First release** — the full game in three files: title screen, endless run, pause,
